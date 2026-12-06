@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Music Terms Quest · Grade 5</title>
+<style>
+:root{--bg:#fff7e6;--c:#fff;--t:#2b2b3a;--p:#6c5ce7;--g:#00b894;--r:#e17055;--y:#fdcb6e;--b:#e3d9bd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1b2e;--c:#2a2640;--t:#f1eefc;--b:#443e66;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,"PingFang HK","Noto Sans TC",sans-serif}
+#app{max-width:660px;margin:auto;padding:12px}
+#h{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;font-weight:700}
+.pill{background:var(--c);border:2px solid var(--b);border-radius:20px;padding:2px 12px}
+.bar{height:8px;background:var(--b);border-radius:8px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:.3s}
+.card{background:var(--c);border:2px solid var(--b);border-radius:18px;padding:16px;margin-top:10px}
+.q{font-size:20px;font-weight:700;margin-bottom:10px}.q small{display:block;font-size:14px;font-weight:400;opacity:.8}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt,.mi{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--b);border-radius:12px;padding:10px 12px;margin:8px 0}
+.opt:hover,.mi:hover{border-color:var(--p)}
+.ok{background:var(--g)!important;color:#fff;border-color:var(--g)!important}.no{background:var(--r)!important;color:#fff;animation:sk .3s}
+.sel{border-color:var(--p);background:var(--y);color:#222}.hint{outline:3px dashed var(--p)}
+.opt:disabled{opacity:.4}.opt.ok:disabled{opacity:1}
+.go,.ghost{border:0;border-radius:14px;padding:10px 16px;margin:8px 6px 0 0;font-weight:700}
+.go{background:var(--p);color:#fff}.ghost{background:var(--y);color:#222}
+.menu button.go{display:block;width:100%;margin:10px 0;font-size:18px;padding:12px;text-align:left}.menu small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2 .opt{margin:0;text-align:center}.mi{font-size:14px;padding:8px}
+.slots{display:flex;gap:6px;flex-wrap:wrap;min-height:46px;margin:8px 0}.slot{border:2px dashed var(--b);border-radius:10px;padding:6px 10px;min-width:70px;text-align:center}.slot.f{border-style:solid;background:var(--g);color:#fff}
+.ex{margin-top:10px;padding:10px;border-radius:12px;background:var(--bg);border-left:6px solid var(--p);font-size:15px}
+.tag{font-size:12px;background:var(--p);color:#fff;border-radius:8px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.ic{max-width:100%;height:auto;color:var(--t)}.pre{text-align:center}
+.toast{position:fixed;top:30%;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:10px 20px;border-radius:30px;font-weight:800;animation:up 1.2s forwards;z-index:9;white-space:nowrap}
+.cf{position:fixed;top:55%;font-size:26px;animation:up 1.4s forwards;z-index:9;pointer-events:none}
+@keyframes up{to{transform:translate(-50%,-90px);opacity:0}}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+h1{margin:6px 0;font-size:26px}.chip{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--b);border-radius:12px;padding:8px 12px;margin:6px 0}.chip.on{border-color:var(--g)}.menu button:disabled{opacity:.45;cursor:default}h3{margin:16px 0 4px}.big{font-size:48px;text-align:center}
+</style></head><body><div id="app"><div id="h"></div><div class="bar"><i id="pb" style="width:0"></i></div><div id="m"></div></div>
+<script>
+const LN={I:'Italian 意大利文',F:'French 法文',G:'German 德文',L:'Latin 拉丁文'};let sec='';
+const D=`#16.1 Tempo marking 速度記號
+A tempo|I|In time|回復原速|Back to the “A”-original speed after rit. or rall.|0
+Accelerando (or accel.)|I|Increase in speed|加速|Accelerate = speed up|0
+Adagio|I|Slow|慢版|“Ah-DAH-jo”: slow and at ease|1
+Agitato|I|Excited|興奮的|Agitated = shaken up, excited|1
+Allargando|I|Broadening|寬廣的|Large = getting broader (and slower)|1
+Alla marcia|I|In the style of march|步操般的速度|Marcia = march|0
+Allegretto|I|Fairly quick|稍快|Allegro + etto (small) = a little less quick|1
+Allegro|I|Quick|快版|Sounds like “alert”: quick and lively|0
+Andante|I|At a medium (walking) speed|如行走般的中等速度|And-ante: walking pace|1
+Andantino|I|Slightly faster than andante|比行版稍快|Andante + ino (small) = slightly faster|0
+Comodo, tempo comodo|I|A comfortable speed|一個舒適的速度|Comodo = comfortable|0
+Grave|I|Very slow|極緩慢|Grave = serious, heavy, very slow|0
+Langsam|G|Slow|慢版|Lang = long, like “long and slow”|1
+Larghetto|I|Slower than andante but faster than largo|比行版慢但比廣版快|Largo + etto = a little less broad than Largo|0
+Largo|I|Slow, stately|廣版，慢|Large = broad and stately|0
+Lent|F|Slow|慢|Looks like Lento|0
+Lento|I|Slow|慢|Lento ~ “lazy” = slow|0
+Mässig|G|In a moderate speed|中等速度|Mässig ~ “medium”|1
+Moderato|I|At a moderate speed|中等速度|Moderato = moderate|0
+Modéré|F|At a Moderate speed|中等速度|Modéré = moderate|0
+Prestissimo|I|Extremely fast|特急版|Presto + issimo = the fastest|0
+Presto|I|Very fast|急版|“Presto!” magic happens in a flash|0
+Rallentando (or rall.)|I|Gradually getting slower|漸慢|Rall ~ relax: slow down gradually|0
+Ritardando (or ritard. or rit.)|I|Gradually getting slower|漸慢|Retard = delay, gradually|0
+Ritenuto|I|Immediately slowing down|突然變慢|Ritenuto = held back at once|0
+Rubato, tempo rubato|I|Flexible tempo|彈性速度|Rubato = “robbed” time, bend the beat|0
+Schnell|G|Fast|快版|Schnell = snappy, fast|0
+Vite|F|Quick|快|Vite ~ “vivid”, quick|0
+Vivace, vivo|I|Lively and quick|活潑及快版|Vivo = alive|0
+#16.2 Dynamic marking 力度記號
+Crescendo (or cresc.)|I|Gradually getting louder|漸強|Crescent moon grows bigger|0
+Decrescendo (or decresc.)|I|Gradually getting softer|漸細|De- = down|0
+Diminuendo (or dim.)|I|Gradually getting softer|漸細|Diminish = get smaller|0
+f (forte)|I|Loud|強|Fort = strong|0
+ff (fortissimo)|I|Very loud|十分強|Two f = very loud|0
+fp (fortepiano)|I|Played loudly (forte), then immediately softly (piano).|強後隨即弱|f then p, same order as the letters|0
+mf (mezzo forte)|I|Moderately loud|中等強|Mezzo = half/medium, then forte|0
+mp (mezzo piano)|I|Moderately soft|中等弱|Mezzo = half/medium, then piano|0
+p (piano)|I|Soft|弱|Piano = soft|0
+pp (pianissimo)|I|Very soft|十分弱|Two p = very soft|0
+sf, sfz (Sforzando, sforzato)|I|sudden forcing, emphasizing|加強，突強|Force = sudden strong hit|0
+#16.3 Performance notation and Signs 演奏記號及符號
+Alla breve|I|Duple time with minim beat|二拍子，二分音符為一拍|Breve = short; 2 minim beats (cut time)|0
+Come prima|I|As at first|如剛開始一樣|Prima = first|0
+Da capo (D.C.)|I|From the beginning|從頭開始|Capo = head|0
+Dal Segno (or D.S.)|I|From the sign|從該符號開始|Segno = sign|0
+Fine, al fine|I|play to the end|演奏至結尾|Fine = finish|0
+Prima, primo|I|First|第一|Prime = first|0
+@hairpin|S|Crescendo, gradually getting louder|漸強|The lines open wider = louder|0
+@dhairpin|S|Decrescendo, gradually getting softer|漸弱|The lines close up = softer|0
+@metro|S|Metronome indication: meaning 120 beats per minute for each crotchet|每分鐘演奏 120 個四分音符|Note value = number of beats per minute|0
+@repeat|S|Indicates a section should be repeated|重覆演奏記號|Two dots = go again|0
+@c44|S|4/4 Time|4/4 拍子|C = Common time = 4/4|0
+@c22|S|2/2 Time|2/2 拍子|C with a line through it = cut time 2/2|0
+@va|S|Play an octave higher|升高八度演奏|8va = octave up (8 notes higher)|0
+@rest|S|Tacet, multiple-measure rest|多個小節連續休止|Thick bar + number = how many bars of rest|0
+@v1|S|Play this part for the first time then return to the beginning of its section.|第一次演奏此部份，之後回到此該段落的開頭|1. = first time through|0
+@v2|S|Play this part for the second time then continue to the beginning of another section|第二次演奏此部份，之後到下一段落的開頭|2. = second time, then move on|0
+@down|S|Down bow|下弓|Looks like a table or box ⊓|0
+@up|S|Up bow|上弓|Looks like the letter V|0
+pizz.|I|Plucked the string|撥弦|Pizza: pinch the string with fingers|0
+Arco|I|Play with the bow|用弓拉奏|Arco = arch = the bow|0
+#16.4 Articulation 發音法
+Legato|I|Play smoothly|連奏|Legato ~ “link” the notes|0
+Staccato|I|Play detachedly|斷奏|Staccato ~ “stab”: short and separate|0
+@slur|S|Slur|圓滑線|Curve over DIFFERENT notes = smooth|0
+@tie|S|Tie|連結線|Curve between SAME notes = hold, add the values|0
+@stac|S|Staccato|斷奏|A dot = short|0
+@acc|S|Accent|重音，強調|> = a note pushed out|0
+@ferm|S|Fermata, pause on the note (or rest)|延長符號|Like an eye watching the note: hold longer|0
+@marc|S|Marcato, Note to be played forcefully|有力量地彈奏|A hat ^ = strong and marked|0
+@port|S|Portato, notes are played only slightly detached|半斷音，半連弓(弦樂器)|Dots under a slur = half smooth, half short|0
+@stacc2|S|Staccatissimo, Very detached.|特斷音，人斷音|A pointed wedge = super short|0
+@ten|S|Tenuto, hold the notes for full lengths|持續音|A dash — = hold the full length|0
+#16.5 Expression terms 情感術語
+A niente|I|To nothing|漸弱至消失|Niente = nothing, fade to nothing|0
+Ad libitum, ad lib.|I|At choice|隨意演奏|Lib = liberty: free choice|1
+Affettuoso|I|Tender|溫柔的、深情的|Affection = tender|0
+Amabile|I|Tender, gentle|溫柔地|Amiable = friendly, gentle|0
+Animato|I|Lively, animated|活潑的，有生氣的|Animated|0
+Animé|F|Lively, animated|活潑的，有生氣的|French form of Animato|0
+Appassionato|I|Impassioned|帶強烈情感的|Passion|0
+Assai|I|Very|非常|Assai = very|0
+Attacca|I|Go straight on the next section without a pause|緊接，不停頓地接著演奏下去|Attack the next part right away|0
+Ben|I|Well, very|好，非常|Ben = well|0
+Cantabile|I|In a singing style|如唱歌一樣的風格|Cant = chant, sing|1
+Cantando|I|Singing|歌唱|Cant = chant, sing|1
+Con, col|I|With|帶有|Con = with|0
+Con brio|I|With vigour, lively|有精神的|Brio ~ brilliant energy|0
+Con dolore|I|With sorrow|帶有悲傷|Dolore = pain, sorrow|0
+Con forza|I|With force|有力量的|Forza = force|0
+Con moto|I|With movement|流動地|Moto = motion|0
+Con spirito|I|With spirit|有精神地|Spirito = spirit|0
+Deciso|I|Determined|決斷的|Decide = determined|0
+Dolce|I|Sweet|甜蜜的|Dolce = dessert, sweet|0
+Doloroso|I|Sorrowful|悲痛的|Dolore = pain, sorrowful|0
+Douce|F|Sweet|甜蜜的|French Dolce|0
+E, ed|I|And|和|E = and|0
+Energico|I|Energetic|充滿能量|Energetic|0
+Espressivo (or espress.)|I|Expressive|有感情的|Express your feelings|0
+Giocoso|I|Playful|滑稽的|Gioco = game, play|0
+Grazioso|I|Graceful|優美|Grace|1
+Largamente|I|Broadly|寬廣地|Large = broad|0
+Lebhaft|G|Lively|活潑|Leb = live, lively|1
+Leggiero|I|Lightly|輕巧地|Leggiero ~ “light”|1
+Ma|I|But|但是|Ma = but|0
+Maestoso|I|Majestic|壯麗的|Majestic|0
+Marcato, marc|I|Marked, accented|強調地，有力地|Mark it strongly|0
+Meno|I|Less|少|Meno ~ minus|0
+Meno mosso|I|Less moved, slower|不那麼快，稍慢|Meno (less) + mosso (moved)|0
+Mesto|I|Mournful|悲慘地|Mesto = mournful|0
+Misterioso|I|Mysterious|神秘地|Mysterious|0
+Molto|I|Much very|十分，很|Molto ~ much|0
+Morendo|I|Fading away|逐漸消失|Mor ~ mortal: dying out|0
+Non troppo|I|Not too much|不要太多|Troppo ~ “too much”|0
+Perdendosi|I|Dying away|逐漸消失|Perdere = lose; losing itself|1
+Pesante|I|Heavy|沉重有力的|Pesante = weight, heavy|0
+Più|I|More|更多的|Più ~ plus|0
+Più mosso|I|More quickly|更快|Più (plus) + mosso (moved) = faster|0
+Poco, poco a poco|I|Gradually, little by little;|逐漸地|Poco = little|0
+Quasi|I|Almost, like|近乎，好像|Quasi = almost|0
+Rinforzando, rf, rfz, rinf|I|Emphasized|強調|Reinforce = add strength|0
+Risoluto|I|Bold, strong|勇敢地，剛強地|Resolute = bold|0
+Ritmico|I|Rhythmic|有節奏感地|Rhythm|0
+Retenu|F|Held back|立刻慢|Retain, hold back right away|1
+Ruhig|G|Peaceful, calm|平靜的|Ruhig ~ “rule-ig”: quiet, calm|1
+Scherzando|I|Hilarious|詼諧的|Scherzo = joke|0
+Senza|I|Without|沒有|Senza ~ “sans”: without|1
+Semplice|I|Simple, plain|單純的，純樸的|Simple|0
+Sempre|I|Always|經常|Sempre = always|1
+Simile (or sim.)|I|In the same way|如前的方式演奏|Similar = in the same way|0
+Smorzando, smorz|I|Fading away|逐漸消失|Smother the sound gradually|0
+Sonoro|I|Sonorous, resonant|響亮的，洪亮的|Sonorous = sound|0
+Sostenuto, sost|I|Sustained|持續的|Sustain|0
+Sotto voce|I|In an undertone|輕聲|Sotto = under, voce = voice|1
+Stringendo|I|Gradually getting faster|漸快，加快|String = tighten, rush up|0
+Subito|I|Suddenly|突然地|Subito ~ sudden|0
+Tranquillo|I|Calm|平靜地|Tranquil|0
+Traurig|G|Sad|悲傷地|Traurig is German, sounds like “trauma”|0
+Triste, tristamente|I|Sad|悲傷的|Triste = sad|0`.split('\n').map(s=>{if(s[0]=='#'){sec=s.slice(1);return}const a=s.split('|');return{t:a[0],l:a[1],e:a[2],z:a[3],k:a[4],h:+a[5],c:sec}}).filter(Boolean);
+const st=(x,b)=>`<svg class="ic" viewBox="0 -6 130 62" width="130" height="62"><g stroke="currentColor" fill="none" stroke-width="1.3">${b?'':[14,20,26,32,38].map(y=>`<line x1="2" x2="128" y1="${y}" y2="${y}" opacity=".35"/>`).join('')}${x}</g></svg>`,
+nh=(x,y,f)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.5" fill="${f?'currentColor':'none'}"/><line x1="${x+4.6}" y1="${y}" x2="${x+4.6}" y2="${y-20}"/>`,
+tx=(x,y,s,t,w)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w||400}" fill="currentColor" stroke="none">${t}</text>`,
+SV={hairpin:st('<path d="M15 26L115 18M15 26L115 34"/>'),dhairpin:st('<path d="M15 18L115 26M15 34L115 26"/>'),metro:st(tx(25,36,22,'♩ = 120',700),1),
+repeat:st('<path d="M30 14V38M36 14V38"/><circle cx="42" cy="23" r="1.8" fill="currentColor"/><circle cx="42" cy="29" r="1.8" fill="currentColor"/><circle cx="86" cy="23" r="1.8" fill="currentColor"/><circle cx="86" cy="29" r="1.8" fill="currentColor"/><path d="M92 14V38M98 14V38"/>'),
+c44:st(tx(52,36,32,'C',700)),c22:st(tx(52,36,32,'C',700)+'<line x1="60" x2="60" y1="10" y2="42"/>'),
+va:st(tx(8,30,20,'8va',700)+'<path d="M48 24H118V36" stroke-dasharray="4 3"/>',1),rest:st('<path d="M20 26H110" stroke-width="7"/><path d="M20 19V33M110 19V33"/>'+tx(60,10,14,'2',700)),
+v1:st('<path d="M20 44V10H110"/>'+tx(26,34,16,'1.',700),1),v2:st('<path d="M20 22V10H110"/>'+tx(26,34,16,'2.',700),1),
+down:st('<path d="M50 42V14H80V42" stroke-width="2"/>',1),up:st('<path d="M48 12L65 44L82 12" stroke-width="2"/>',1),
+slur:st(nh(30,38,1)+nh(60,32,1)+nh(90,26,1)+'<path d="M28 47Q60 58 92 38"/>'),tie:st(nh(40,32)+nh(85,32)+'<path d="M40 41Q63 54 87 41"/>'),
+stac:st(nh(60,26,1)+'<circle cx="60" cy="38" r="2" fill="currentColor"/>'),acc:st(nh(60,26,1)+'<path d="M52 36L68 41L52 46"/>'),
+ferm:st(nh(60,34,1)+'<path d="M48 8Q65 -8 82 8"/><circle cx="65" cy="3" r="1.8" fill="currentColor"/>'),marc:st(nh(60,26,1)+'<path d="M54 48L60 36L66 48"/>'),
+port:st(nh(30,30,1)+nh(60,30,1)+nh(90,30,1)+'<circle cx="30" cy="40" r="1.8" fill="currentColor"/><circle cx="60" cy="40" r="1.8" fill="currentColor"/><circle cx="90" cy="40" r="1.8" fill="currentColor"/><path d="M28 48Q60 58 92 48"/>'),
+stacc2:st(nh(60,26,1)+'<path d="M57 36L60 46L63 36Z" fill="currentColor"/>'),ten:st(nh(60,26,1)+'<path d="M52 40H68" stroke-width="2.4"/>')};
+const isS=d=>d.l=='S',icon=d=>SV[d.t.slice(1)],txt=d=>`${d.e}｜${d.z}`,nm=d=>isS(d)?d.e:`${d.t} (${d.l})`;
+const DY=['pp','p','mp','mf','f','ff'],TP=['Grave','Largo','Adagio','Andante','Moderato','Allegretto','Allegro','Vivace, vivo','Presto','Prestissimo'];
+const TT=['Rookie','Little Note','Rhythm Star','Term Explorer','Theory Pro','Music Master'];
+const $=id=>document.getElementById(id),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const A=()=>D.filter(x=>S.topics.has(x.c)),pick=()=>{const p=A().flatMap(d=>d.h?[d,d,d]:[d]);return p[Math.random()*p.length|0]};
+const ex=d=>{const sy=D.filter(x=>x!=d&&isS(x)==isS(d)&&(x.z==d.z||x.e==d.e)).map(x=>isS(x)?x.e:x.t);return `<div class="ex">${isS(d)?'<div class="pre">'+icon(d)+'</div>':`<b>${d.t}</b> <span class="tag">${LN[d.l]}</span>`}<br>＝ ${txt(d)}${sy.length?`<br>🔁 Same meaning 同義: ${sy.join(', ')}`:''}<br>💡 How to remember 記法: ${d.k}</div>`};
+const C=[...new Set(D.map(x=>x.c))];let S={score:0,streak:0,best:0,i:0,n:0,ok:0,att:0,wrong:[],q:[],seen:new Set(),deck:[],bank:new Set(),topics:new Set(C),mode:''};
+function snd(f,d=.15){try{const c=snd.c||(snd.c=new AudioContext()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function burst(t,n=8){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1200);for(let i=0;i<n;i++){const s=document.createElement('span');s.className='cf';s.textContent=['⭐','🎵','🎉','✨','🎶'][i%5];s.style.left=(10+Math.random()*80)+'%';s.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1700)}}
+function good(h,d){if(d&&S.mode=='review')S.bank.delete(d);S.streak++;S.ok++;S.att++;S.best=Math.max(S.best,S.streak);const p=h?5:10,b=S.streak>=3?Math.min(S.streak-2,5)*5:0;S.score+=p+b;snd(660);setTimeout(()=>snd(880),120);burst(b?`🔥 ${S.streak} in a row! +${p+b} pts (bonus ${b})`:`+${p} pts`,b?16:6);hud()}
+function bad(d){S.bank.add(d);S.streak=0;S.att++;if(!S.wrong.includes(d))S.wrong.push(d);snd(180,.3);hud()}
+function hud(){const lv=Math.min(5,S.score/150|0);$('h').innerHTML=`<button class="pill" onclick="menu()">🏠 Home</button><span class="pill">⭐ ${S.score} pts</span><span class="pill">${S.streak>=3?'🔥':'✅'} Streak ${S.streak}</span><span class="pill">🎖 ${TT[lv]}</span>`+(S.n?`<span class="pill">${Math.min(S.i,S.n)}/${S.n}</span>`:'');$('pb').style.width=(S.n?(S.i-1)/S.n*100:0)+'%'}
+function menu(){S.n=0;S.i=0;hud();$('pb').style.width=S.seen.size/D.length*100+'%';$('m').innerHTML=`<div class="card menu"><h1>🎵 Music Terms Quest</h1><p>Grade 5 · Chapter 16 Musical terms and signs 音樂術語和符號<br><b>Coverage 已練習: ${S.seen.size} / ${D.length}</b> items (bar above). Terms printed in <b>bold</b> in your textbook (asked in past exams more than once) appear more often.</p>
+<button class="go" onclick="start('cover')">✅ Full Coverage 全面覆蓋<small>Goes through EVERY term and sign, none missed 逐個術語及符號練習，一個都不漏</small></button>
+<button class="go" onclick="start('quiz')">🎯 Multiple Choice 四選一<small>Terms, meanings, languages and signs 術語、意思、語言、符號</small></button>
+<button class="go" onclick="start('match')">🔗 Matching 配對</button><button class="go" onclick="start('order')">📊 Ordering 排次序<small>Slow→Fast, Soft→Loud 快慢、大細聲</small></button><button class="go" onclick="start('mix')">🏆 Mixed Challenge 綜合挑戰</button><button class="ghost" onclick="sheet()">📖 Cheat Sheet 術語速查表</button>
+<p style="font-size:14px">Correct +10 pts · 3+ in a row = bonus pts · Hint = only 5 pts 答啱 +10 分，連續答啱有額外分數，用提示只得 5 分</p></div>`}
+function sheet(){let c='';$('m').innerHTML=`<div class="card"><button class="go" onclick="menu()">⬅️ Back</button>${D.map(d=>{const h=d.c!=c?(c=d.c,`<h3>${c}</h3>`):'';return h+`<p>${isS(d)?icon(d):`<b>${d.t}</b>${d.h?' ⭐':''} <span class="tag">${d.l}</span>`}<br>${txt(d)}<br><small>💡 ${d.k}</small></p>`}).join('')}<small>⭐ = bold in textbook 課本粗體字　I Italian, G German, F French, L Latin</small></div>`}
+function start(m){S={...S,mode:m,i:0,ok:0,att:0,wrong:[],streak:0,best:0};let q;if(m=='review'){q=sh([...S.bank]).slice(0,15).map(d=>({d}))}else if(m=='cover'){if(!S.deck.length)S.deck=sh(A());q=S.deck.splice(0,15).map(d=>({d}))}else{const n={quiz:10,match:2,order:3,mix:10}[m];q=Array.from({length:n},()=>m=='mix'?['quiz','quiz','quiz','quiz','match','order'][Math.random()*6|0]:m)}S.q=q;S.n=q.length;next()}
+function next(){if(S.i>=S.n)return result();const t=S.q[S.i++];t.d?quiz(t.d):({quiz,match,order})[t]();hud()}
+const lab=x=>isS(x)?`<span style="display:inline-block;width:84px;vertical-align:middle">${icon(x)}</span>`:`<b>${nm(x)}</b>`,all=o=>{const l=o.filter(a=>a.d).map(a=>`• ${lab(a.d)} ＝ ${txt(a.d)}`);return l.length?`<div class="ex">📋 All options 所有選項<br>${l.join('<br>')}</div>`:''};
+function quiz(d){const sg=A().filter(isS);d=d||(sg.length&&Math.random()<.12?sh(sg)[0]:pick());S.seen.add(d);const r=Math.random(),w=sh(D.filter(x=>x!=d&&isS(x)==isS(d)&&x.e!=d.e&&x.z!=d.z)).slice(0,3);let q,sub,pre='',o,g='';
+ if(isS(d)){if(r<.5){q='What does this sign mean?';sub='呢個符號代表咩？';pre='<div class="pre">'+icon(d)+'</div>';o=sh([d,...w]).map(x=>({x:txt(x),ok:x==d,d:x}))}else{q=`Which sign means “${d.e}”?`;sub=`邊個符號解作「${d.z}」？`;g='g2';o=sh([d,...w]).map(x=>({x:icon(x),ok:x==d,d:x}))}}
+ else if(r<('FG'.includes(d.l)?.3:.1)){q=`Which language is “${d.t}” from?`;sub=`「${d.t}」係邊一種語言？`;o=['I','F','G','L'].map(k=>({x:LN[k],ok:k==d.l}))}
+ else if(r<.55){q=`What does “${d.t}” (${d.l}) mean?`;sub=`「${d.t}」係咩意思？`;o=sh([d,...w]).map(x=>({x:txt(x),ok:x==d,d:x}))}
+ else{q=`Which term means “${d.e}”?`;sub=`邊個術語解作「${d.z}」？`;o=sh([d,...w]).map(x=>({x:nm(x),ok:x==d,d:x}))}
+ $('m').innerHTML=`<div class="card"><div class="q">${q}<small>${sub}</small></div>${pre}<div class="${g}">${o.map((a,i)=>`<button class="opt">${a.x}</button>`).join('')}</div><div id="ex"></div><button class="ghost" id="hb">💡 Hint 提示 (only 5 pts)</button><button class="go" id="nx" hidden>Next ➡️</button></div>`;
+ let h=0,done=0;const bs=[...document.querySelectorAll('.opt')];
+ $('hb').onclick=()=>{if(h||done)return;h=1;sh(bs.filter((b,i)=>!o[i].ok)).slice(0,2).forEach(b=>b.disabled=1);$('ex').innerHTML=`<div class="ex">💡 Two wrong answers removed 已排除兩個答案。Tip: ${d.k}</div>`};
+ bs.forEach((b,i)=>b.onclick=()=>{if(done)return;done=1;bs.forEach((x,j)=>{x.disabled=1;if(o[j].ok)x.classList.add('ok')});if(o[i].ok)good(h,d);else{b.classList.add('no');bad(d)}$('ex').innerHTML=(o[i].ok?'🎉 Correct! 答啱！':'❌ Not quite 差少少，記住佢！')+ex(d)+all(o);$('hb').hidden=1;$('nx').hidden=0});$('nx').onclick=next}
+function match(){const ds=[];for(const x of [...sh(A().filter(x=>!isS(x))),...sh(D.filter(x=>!isS(x)))])if(ds.length<5&&!ds.some(y=>y.e==x.e||y.z==x.z))ds.push(x);ds.forEach(d=>S.seen.add(d));const rs=sh(ds);let sel=null,n=0,h=0;
+ $('m').innerHTML=`<div class="card"><div class="q">🔗 Match each term with its meaning<small>點一個術語，再點佢嘅意思</small></div><div class="cols"><div>${ds.map(d=>`<button class="mi L">${d.t} <span class="tag">${d.l}</span></button>`).join('')}</div><div>${rs.map(d=>`<button class="mi R">${txt(d)}</button>`).join('')}</div></div><div id="ex"></div><button class="ghost" id="hb">💡 Hint 提示 (only 5 pts)</button><button class="go" id="nx" hidden>Next ➡️</button></div>`;
+ const L=[...document.querySelectorAll('.L')],R=[...document.querySelectorAll('.R')];
+ L.forEach((b,i)=>b.onclick=()=>{L.forEach(x=>x.classList.remove('sel'));sel=i;b.classList.add('sel')});
+ R.forEach((b,j)=>b.onclick=()=>{if(sel==null)return;if(rs[j]==ds[sel]){L[sel].classList.add('ok');b.classList.add('ok');L[sel].disabled=b.disabled=1;L[sel].classList.remove('sel');good(h,ds[sel]);h=0;sel=null;if(++n==5){$('ex').innerHTML=ds.map(ex).join('');$('nx').hidden=0;$('hb').hidden=1}}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);bad(ds[sel])}});
+ $('hb').onclick=()=>{const i=L.findIndex(x=>!x.disabled);if(i<0||h)return;h=1;L[i].classList.add('sel');sel=i;R[rs.indexOf(ds[i])].classList.add('hint')};$('nx').onclick=next}
+function order(){const ta=S.topics.has(C[0]),tb=S.topics.has(C[1]);if(!ta&&!tb)return quiz();const dy=tb&&(!ta||Math.random()<.5),set=dy?DY:TP,rev=Math.random()<.4;let ns=dy?set:sh(set).slice(0,5).sort((a,b)=>set.indexOf(a)-set.indexOf(b));if(rev)ns=[...ns].reverse();
+ const dd=ns.map(n=>D.find(x=>x.t.split(' (')[0]==n&&!isS(x)||x.t==n));dd.forEach(d=>S.seen.add(d));const dir=dy?(rev?'LOUD → SOFT 大聲 → 小聲':'SOFT → LOUD 小聲 → 大聲'):(rev?'FAST → SLOW 快 → 慢':'SLOW → FAST 慢 → 快');let pos=0,h=0;
+ $('m').innerHTML=`<div class="card"><div class="q">📊 Put in order: ${dir}<small>請按次序排列，點選下面嘅術語</small></div><div class="slots">${dd.map(()=>'<div class="slot">?</div>').join('')}</div><div id="it">${sh(dd).map(d=>`<button class="opt" data-t="${d.t}" style="display:inline-block;width:auto;margin:4px">${d.t}</button>`).join('')}</div><div id="ex"></div><button class="ghost" id="hb">💡 Hint 提示 (only 5 pts)</button><button class="go" id="nx" hidden>Next ➡️</button></div>`;
+ const sl=[...document.querySelectorAll('.slot')],bs=[...document.querySelectorAll('#it .opt')];
+ bs.forEach(b=>b.onclick=()=>{const d=dd.find(x=>x.t==b.dataset.t);if(d==dd[pos]){sl[pos].textContent=d.t;sl[pos].classList.add('f');b.hidden=1;pos++;good(h,d);h=0;bs.forEach(x=>x.classList.remove('hint'));if(pos==dd.length){$('ex').innerHTML=dd.map(ex).join('');$('nx').hidden=0;$('hb').hidden=1}}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);bad(dd[pos])}});
+ $('hb').onclick=()=>{if(h||pos>=dd.length)return;h=1;bs.find(b=>b.dataset.t==dd[pos].t).classList.add('hint')};$('nx').onclick=next}
+function result(){const a=S.ok/Math.max(1,S.att),st=a>.9?3:a>.7?2:a>.4?1:0;snd(784,.4);
+ $('m').innerHTML=`<div class="card"><div class="big">${'⭐'.repeat(st)||'💪'}</div><h1 style="text-align:center">Round complete! 完成！</h1><p style="text-align:center">Correct 答啱 ${S.ok}/${S.att} · Best streak ${S.best} · Total ${S.score} pts<br>Coverage ${S.seen.size}/${D.length}</p>${S.wrong.length?`<div class="q">📝 Review these 要溫習</div>`+S.wrong.map(ex).join(''):'<p style="text-align:center">🎉 Perfect! 全部都啱！</p>'}${S.bank.size?`<button class="ghost" onclick="start('review')">🔁 Review mistakes 重溫錯題 (${S.bank.size})</button>`:''}<button class="go" onclick="menu()">🏠 Home</button></div>`;S.n=0;hud();$('pb').style.width='100%'}
+function tog(c){S.topics.has(c)?(S.topics.size>1&&S.topics.delete(c)):S.topics.add(c);S.deck=[];menu()}
+function allT(){C.forEach(c=>S.topics.add(c));S.deck=[];menu()}
+function menu(){S.n=0;S.i=0;hud();const a=A(),sn=a.filter(x=>S.seen.has(x)).length,bk=S.bank.size;$('pb').style.width=sn/a.length*100+'%';$('m').innerHTML=`<div class="card menu"><h1>🎵 Music Terms Quest</h1><p>Grade 5 · Chapter 16 Musical terms and signs 音樂術語和符號</p>
+<h3>1️⃣ Choose topics 揀範圍</h3>${C.map((c,i)=>`<button class="chip ${S.topics.has(c)?'on':''}" onclick="tog(C[${i}])">${S.topics.has(c)?'✅':'⬜'} ${c} (${D.filter(x=>x.c==c).length})</button>`).join('')}<button class="ghost" onclick="allT()">Select all 全選</button>
+<p><b>Coverage 已練習: ${sn} / ${a.length}</b> (bar above) · Terms in <b>bold</b> in your textbook (⭐) appear more often. Ordering games use Tempo and Dynamic topics only.</p>
+<h3>2️⃣ Choose a game 揀遊戲</h3>
+<button class="go" onclick="start('cover')">✅ Full Coverage 全面覆蓋<small>Goes through EVERY selected term and sign 逐個練習，一個都不漏</small></button>
+<button class="go" onclick="start('quiz')">🎯 Multiple Choice 四選一</button><button class="go" onclick="start('match')">🔗 Matching 配對</button><button class="go" onclick="start('order')">📊 Ordering 排次序</button><button class="go" onclick="start('mix')">🏆 Mixed Challenge 綜合挑戰</button>
+<button class="go" ${bk?'':'disabled'} onclick="start('review')">🔁 Review Mistakes 重溫錯題 (${bk})<small>${bk?'Practise the ones you got wrong 重做答錯嘅題目':'No mistakes yet 暫時冇錯題'}</small></button>
+<button class="ghost" onclick="sheet()">📖 Cheat Sheet 術語速查表</button>
+<p style="font-size:14px">Correct +10 pts · 3+ in a row = bonus pts · Hint = only 5 pts 答啱 +10 分，連續答啱有額外分數，用提示只得 5 分</p></div>`}
+menu();
+</script></body></html>
